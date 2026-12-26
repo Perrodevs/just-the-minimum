@@ -1,0 +1,10 @@
+{
+  "name": "just-the-minimum",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --format=iife --target=es2022 --outfile=app.js",
+    "test": "node test.js"
+  },
+  "devDependencies": { "esbuild": "^0.24.0", "three": "0.170.0" }
+}

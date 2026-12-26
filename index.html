@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Just the Minimum: what your credit card really costs</title>
+<meta name="description" content="Enter what you owe and watch, bill by bill, what you end up paying if you only cover the minimum.">
+<meta name="theme-color" content="#b3005c">
+<link rel="canonical" href="https://perrodevs.github.io/just-the-minimum/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Just the Minimum: what your credit card really costs">
+<meta property="og:description" content="Owe $6,610? Pay only the minimum and it takes 17 years. Watch it happen, bill by bill.">
+<meta property="og:url" content="https://perrodevs.github.io/just-the-minimum/">
+<meta property="og:image" content="https://perrodevs.github.io/just-the-minimum/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="panel">
+    <p class="brand">Just the Minimum</p>
+    <h1 aria-live="polite">You owe <span id="debtOut">$6,610</span> and you’ll pay <span id="paidOut" class="hot"></span></h1>
+    <p class="facts"><span id="time"></span> <span id="bank"></span></p>
+    <div class="fields">
+      <label>What I owe<span class="box">$<input id="debt" inputmode="numeric" autocomplete="off"></span></label>
+      <label>APR<span class="box"><input id="rate" inputmode="decimal" autocomplete="off">%</span></label>
+      <label>Lowest payment allowed<span class="box">$<input id="floor" inputmode="numeric" autocomplete="off"></span></label>
+    </div>
+    <div class="pay">
+      <div class="payHead"><label for="payRange">What I pay each month</label><output id="payOut" for="payRange"></output></div>
+      <input id="payRange" type="range" min="0" max="100" step="0.5" value="0">
+      <div class="chips">
+        <button id="onlyMin" type="button">Minimum only</button>
+        <button id="same" type="button">First minimum, never lower</button>
+        <button id="three" type="button">Done in 3 years</button>
+      </div>
+      <p id="saved" aria-live="polite"></p>
+    </div>
+    <div class="actions"><button id="replay" class="main" type="button">Watch the money fall</button><button id="share" type="button">Make an image</button></div>
+  </section>
+  <section id="scene" class="scene" aria-hidden="true">
+    <p id="years" class="years"><span id="big"></span><span id="bigUnit"></span></p>
+    <canvas id="stage"></canvas>
+    <p class="foot" id="foot0"><strong id="tag0"></strong>What you spent</p>
+    <p class="foot" id="foot1"><strong id="tag1"></strong>Interest</p>
+    <p id="unit"></p>
+  </section>
+</main>
+<section class="notes">
+  <div>
+    <h2>How it’s calculated</h2>
+    <p>The minimum here is the greater of two amounts: 1% of your balance plus the month's interest, or your card's lowest payment. Many large US issuers use this formula, but not all of them. Yours is in your card agreement.</p>
+    <p>It assumes no new purchases, no fees, a fixed APR and every payment on time. Interest is worked out monthly. Your card likely does it daily, so your statement will differ a little.</p>
+  </div>
+  <div>
+    <h2>Where the numbers come from</h2>
+    <p>The example starts with US averages: a <a href="https://www.fool.com/money/research/credit-card-debt-statistics">$6,610 balance</a> (TransUnion, Q2 2026) and a <a href="https://www.federalreserve.gov/releases/g19/current/">22.36% APR</a> on accounts charged interest (Federal Reserve, Q3 2026). Replace them with the ones on your statement.</p>
+    <p>What you type never leaves your browser. This is an estimate, not financial advice.</p>
+  </div>
+</section>
+<footer><a href="https://github.com/Perrodevs">Made by poshoDEV</a></footer>
+<dialog id="sheet" aria-label="Image to share">
+  <canvas id="preview"></canvas>
+  <label class="check"><input id="showMoney" type="checkbox"> Show my amounts</label>
+  <div class="actions"><button id="send" class="main" type="button" hidden>Share</button><button id="save" type="button">Save image</button><button id="close" type="button">Close</button></div>
+</dialog>
+<script defer src="app.js"></script>
+</body>
+</html>
